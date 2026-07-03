@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary:       #2962FF;
+  --color-primary-dark:  #1a3fb5;
+  --color-primary-light: #e8eeff;
+  --color-secondary:     #00C853;
+  --color-accent-yellow: #FFD600;
+  --color-accent-red:    #D32F2F;
+  --font-sans: 'Inter', sans-serif;
+}
