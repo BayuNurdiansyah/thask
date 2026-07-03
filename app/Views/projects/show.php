@@ -59,17 +59,27 @@
       <form action="/tasks" method="POST" class="px-5 py-3.5 border-b border-slate-100 dark:border-[#30363D] bg-slate-50 dark:bg-[#0D1117]/50">
         <?= csrf_field() ?>
         <input type="hidden" name="project_id" value="<?= $project['id'] ?>" />
-        <div class="grid grid-cols-1 gap-2">
+        <div class="space-y-2">
           <input type="text" name="title" required placeholder="Judul task baru..."
             class="w-full border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
-          <div class="flex gap-2">
-            <input type="date" name="deadline"
-              class="flex-1 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-              title="Deadline task" />
-            <input type="datetime-local" name="meeting_at"
-              class="flex-1 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-              title="Jadwal meeting" />
-            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-sm px-3.5 py-2 rounded-xl transition shadow-lg shadow-blue-600/20 shrink-0">
+          <div class="flex gap-2 items-end">
+            <div class="flex-1">
+              <label class="block text-xs text-slate-400 dark:text-slate-500 mb-1 font-medium">
+                <svg class="w-3 h-3 inline -mt-0.5 mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Deadline Task
+              </label>
+              <input type="date" name="deadline"
+                class="w-full border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
+            </div>
+            <div class="flex-1">
+              <label class="block text-xs text-slate-400 dark:text-slate-500 mb-1 font-medium">
+                <svg class="w-3 h-3 inline -mt-0.5 mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.069A1 1 0 0121 8.82v6.36a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                Jadwal Meeting
+              </label>
+              <input type="datetime-local" name="meeting_at"
+                class="w-full border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" />
+            </div>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-sm px-3.5 py-2 rounded-xl transition shadow-lg shadow-blue-600/20 shrink-0 self-end">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
             </button>
           </div>
