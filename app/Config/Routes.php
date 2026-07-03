@@ -38,6 +38,7 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
     $routes->get('projects/(:num)/delete', 'ProjectController::delete/$1');
 
     // Tasks
+    $routes->get('tasks',                   'TaskController::index');
     $routes->post('tasks',                  'TaskController::store');
     $routes->get('tasks/(:num)/toggle',     'TaskController::toggle/$1');
     $routes->get('tasks/(:num)/edit',       'TaskController::edit/$1');

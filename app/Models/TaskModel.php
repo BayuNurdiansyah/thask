@@ -29,6 +29,29 @@ class TaskModel extends Model
                     ->findAll();
     }
 
+    public function getFiltered(array $filters = [])
+    {
+        $builder = $this->db->table('tasks')
+            ->select('tasks.*, projects.name as project_name, projects.id as project_id, clients.name as client_name')
+            ->join('projects', 'projects.id = tasks.project_id', 'left')
+            ->join('clients', 'clients.id = projects.client_id', 'left');
+
+        if (!empty($filters['status'])) {
+            if ($filters['status'] === 'done')    $builder->where('tasks.is_done', 1);
+            if ($filters['status'] === 'pending') $builder->where('tasks.is_done', 0);
+        }
+        if (!empty($filters['project_id'])) {
+            $builder->where('tasks.project_id', (int)$filters['project_id']);
+        }
+        if (!empty($filters['search'])) {
+            $builder->like('tasks.title', $filters['search']);
+        }
+
+        return $builder->orderBy('tasks.is_done', 'ASC')
+                       ->orderBy('tasks.deadline', 'ASC')
+                       ->get()->getResultArray();
+    }
+
     public function getUpcomingDeadlines($limit = 5)
     {
         return $this->db->table('tasks')

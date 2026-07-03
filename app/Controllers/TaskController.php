@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\TaskModel;
+use App\Models\ProjectModel;
 use CodeIgniter\Controller;
 
 class TaskController extends Controller
@@ -12,6 +13,25 @@ class TaskController extends Controller
     public function __construct()
     {
         $this->model = new TaskModel();
+    }
+
+    public function index()
+    {
+        $filters = [
+            'status'     => $this->request->getGet('status')     ?? '',
+            'project_id' => $this->request->getGet('project_id') ?? '',
+            'search'     => $this->request->getGet('search')     ?? '',
+        ];
+
+        $tasks    = $this->model->getFiltered($filters);
+        $projects = (new ProjectModel())->findAll();
+
+        return view('tasks/index', [
+            'title'    => 'Semua Task',
+            'tasks'    => $tasks,
+            'projects' => $projects,
+            'filters'  => $filters,
+        ]);
     }
 
     public function store()
