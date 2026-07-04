@@ -10,9 +10,11 @@ $routes->get('/', function () {
 });
 
 // Auth
-$routes->get('/login',  'AuthController::login');
-$routes->post('/login', 'AuthController::authenticate');
-$routes->get('/logout', 'AuthController::logout');
+$routes->get('/login',    'AuthController::login');
+$routes->post('/login',   'AuthController::authenticate');
+$routes->get('/register', 'AuthController::register');
+$routes->post('/register','AuthController::save');
+$routes->get('/logout',   'AuthController::logout');
 
 // Protected routes
 $routes->group('', ['filter' => 'auth'], function ($routes) {

@@ -38,6 +38,11 @@
     <h2 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Selamat datang kembali</h2>
     <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Masuk ke akun Thask Anda</p>
 
+    <?php if (session()->getFlashdata('success')): ?>
+      <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl px-4 py-3 text-sm mb-5">
+        <?= esc(session()->getFlashdata('success')) ?>
+      </div>
+    <?php endif; ?>
     <?php if (session()->getFlashdata('error')): ?>
       <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-xl px-4 py-3 text-sm mb-5">
         <?= esc(session()->getFlashdata('error')) ?>
@@ -66,7 +71,7 @@
   </div>
 
   <div class="flex items-center justify-center gap-3 mt-5">
-    <p class="text-slate-400 text-xs">Task & Project Management</p>
+    <p class="text-slate-400 text-xs">Belum punya akun? <a href="/register" class="text-blue-500 hover:text-blue-600 font-medium">Daftar</a></p>
     <button onclick="(function(){const h=document.documentElement;const d=h.classList.toggle('dark');localStorage.setItem('thask-theme',d?'dark':'light');})()"
       class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
