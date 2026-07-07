@@ -1,69 +1,133 @@
-# CodeIgniter 4 Application Starter
+# Thask
 
-## What is CodeIgniter?
+Aplikasi manajemen task dan proyek berbasis web yang dibangun untuk membantu pengelolaan pekerjaan klien secara terstruktur. Mulai dari pencatatan klien, pembuatan proyek, pembagian task, hingga pemantauan deadline — semuanya dalam satu tampilan yang bersih dan responsif.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+---
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## Tentang Aplikasi
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+Thask dirancang sebagai platform sederhana namun lengkap untuk mengelola alur kerja proyek. Pengguna dapat mendaftarkan klien, membuat proyek yang terhubung ke klien tersebut, lalu mengisi task-task di dalamnya beserta deadline dan jadwal meeting. Dashboard menampilkan ringkasan status proyek aktif dan task yang mendekati tenggat waktu.
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+**Fitur utama:**
 
-## Installation & updates
+| Modul | Keterangan |
+|---|---|
+| Autentikasi | Login, register, dan logout dengan session |
+| Dashboard | Ringkasan proyek aktif dan deadline terdekat |
+| Klien | Tambah, edit, hapus, dan lihat detail klien beserta proyeknya |
+| Proyek | Manajemen proyek per klien lengkap dengan status dan deadline |
+| Task | Checklist task per proyek, toggle selesai, deadline, jadwal meeting |
+| Catatan | Catatan bebas per proyek |
+| Semua Task | Halaman lintas proyek dengan filter klien, proyek, status, dan pencarian |
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+---
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+## Tech Stack
 
-## Setup
+```
+Backend      PHP 8.4 · CodeIgniter 4.7.3
+Frontend     Tailwind CSS v4 · Vanilla JS
+Database     MySQL
+Templating   CodeIgniter Views (PHP native)
+Auth         Session-based · password_hash / password_verify
+Build Tool   @tailwindcss/cli
+```
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+---
 
-## Important Change with index.php
+## Cara Install
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+**Prasyarat:** PHP 8.1+, Composer, MySQL, Node.js
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+**1. Clone repositori**
 
-**Please** read the user guide for a better explanation of how CI4 works!
+```bash
+git clone https://github.com/BayuNurdiansyah/thask.git
+cd thask
+```
 
-## Repository Management
+**2. Install dependensi PHP**
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+```bash
+composer install
+```
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+**3. Salin file environment**
 
-## Server Requirements
+```bash
+cp env .env
+```
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+**4. Konfigurasi `.env`**
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+Buka file `.env` dan sesuaikan bagian berikut:
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+```
+CI_ENVIRONMENT = development
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+database.default.hostname = localhost
+database.default.database = db_thask
+database.default.username = root
+database.default.password =
+database.default.DBDriver = MySQLi
+```
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+**5. Buat database**
+
+Buat database baru di MySQL dengan nama `db_thask`, lalu jalankan migrasi:
+
+```bash
+php spark migrate
+```
+
+**6. (Opsional) Isi data awal**
+
+```bash
+php spark db:seed MainSeeder
+```
+
+**7. Jalankan server**
+
+```bash
+php spark serve
+```
+
+Akses aplikasi di `http://localhost:8080`
+
+---
+
+## Cara Login
+
+Setelah menjalankan seeder, gunakan akun berikut untuk masuk:
+
+```
+Email     : bayu@thask.dev
+Password  : password123
+```
+
+Atau daftar akun baru melalui halaman `/register`.
+
+---
+
+## Build CSS (jika ada perubahan tampilan)
+
+```bash
+npm install
+npm run build
+```
+
+---
+
+## Struktur Folder Utama
+
+```
+app/
+  Controllers/    AuthController, DashboardController, ClientController,
+                  ProjectController, TaskController, NoteController
+  Models/         UserModel, ClientModel, ProjectModel, TaskModel, NoteModel
+  Views/          auth/, dashboard/, clients/, projects/, tasks/, layouts/
+  Database/       Migrations/, Seeds/
+  Filters/        AuthFilter.php
+public/
+  css/            output.css (hasil build Tailwind)
+```
