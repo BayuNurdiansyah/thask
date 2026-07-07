@@ -33,7 +33,7 @@
       <!-- Client -->
       <div class="min-w-[180px]">
         <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Klien</label>
-        <select name="client_id"
+        <select id="filter-client" name="client_id"
           class="w-full border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
           <option value="">Semua Klien</option>
           <?php foreach ($clients as $c): ?>
@@ -47,11 +47,12 @@
       <!-- Project -->
       <div class="min-w-[200px]">
         <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Proyek</label>
-        <select name="project_id"
+        <select id="filter-project" name="project_id"
           class="w-full border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
           <option value="">Semua Proyek</option>
           <?php foreach ($projects as $p): ?>
-            <option value="<?= $p['id'] ?>" <?= (string)$filters['project_id'] === (string)$p['id'] ? 'selected' : '' ?>>
+            <option value="<?= $p['id'] ?>" data-client-id="<?= $p['client_id'] ?>"
+              <?= (string)$filters['project_id'] === (string)$p['id'] ? 'selected' : '' ?>>
               <?= esc($p['name']) ?>
             </option>
           <?php endforeach; ?>
@@ -92,7 +93,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
         </svg>
         <p class="text-slate-400 dark:text-slate-500 text-sm">Tidak ada task yang ditemukan.</p>
-        <?php if ($filters['status'] || $filters['project_id'] || $filters['search']): ?>
+        <?php if ($filters['status'] || $filters['client_id'] || $filters['project_id'] || $filters['search']): ?>
           <a href="/tasks" class="text-blue-600 dark:text-blue-400 text-sm hover:underline mt-1 inline-block">Hapus filter</a>
         <?php endif; ?>
       </div>
@@ -193,5 +194,50 @@
   </div>
 
 </div>
+
+<script>
+(function () {
+  const clientSel  = document.getElementById('filter-client');
+  const projectSel = document.getElementById('filter-project');
+  if (!clientSel || !projectSel) return;
+
+  // Snapshot semua option proyek beserta client_id-nya sebelum dimanipulasi
+  const allProjectOptions = Array.from(projectSel.options).map(opt => ({
+    value:    opt.value,
+    text:     opt.text,
+    clientId: opt.dataset.clientId || '',
+  }));
+
+  function rebuildProjects() {
+    const selectedClient  = clientSel.value;
+    const currentProject  = projectSel.value;
+
+    // Hapus semua option lalu isi ulang yang sesuai
+    projectSel.innerHTML = '';
+    allProjectOptions.forEach(function (opt) {
+      // Tampilkan jika: opsi kosong (Semua Proyek), atau tidak ada filter klien,
+      // atau proyek ini memang milik klien yang dipilih
+      if (opt.value === '' || !selectedClient || opt.clientId === selectedClient) {
+        const el       = document.createElement('option');
+        el.value       = opt.value;
+        el.text        = opt.text;
+        el.dataset.clientId = opt.clientId;
+        projectSel.appendChild(el);
+      }
+    });
+
+    // Coba pertahankan pilihan proyek sebelumnya
+    const stillExists = Array.from(projectSel.options).some(function (o) {
+      return o.value === currentProject && o.value !== '';
+    });
+    projectSel.value = stillExists ? currentProject : '';
+  }
+
+  clientSel.addEventListener('change', rebuildProjects);
+
+  // Jalankan saat load — handles kasus URL dengan client_id sudah ter-set
+  rebuildProjects();
+})();
+</script>
 
 <?= $this->endSection() ?>
