@@ -17,7 +17,7 @@
         <select name="client_id" required class="<?= $ic ?>">
           <option value="">-- Pilih Klien --</option>
           <?php foreach ($clients as $c): ?>
-            <option value="<?= $c['id'] ?>" <?= old('client_id') == $c['id'] ? 'selected' : '' ?>><?= esc($c['name']) ?></option>
+            <option value="<?= $c['id'] ?>" <?= old('client_id', $selectedClientId) == $c['id'] ? 'selected' : '' ?>><?= esc($c['name']) ?></option>
           <?php endforeach; ?>
         </select>
       </div>

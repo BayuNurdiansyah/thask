@@ -28,7 +28,8 @@ class ProjectController extends Controller
     {
         $clientModel = new ClientModel();
         return view('projects/create', [
-            'clients' => $clientModel->orderBy('name', 'ASC')->findAll(),
+            'clients'          => $clientModel->orderBy('name', 'ASC')->findAll(),
+            'selectedClientId' => $this->request->getGet('client_id') ?? '',
         ]);
     }
 

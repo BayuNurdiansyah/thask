@@ -31,7 +31,7 @@
   <div>
     <div class="flex items-center justify-between mb-4">
       <h3 class="font-semibold text-slate-800 dark:text-slate-100">Proyek (<?= count($projects) ?>)</h3>
-      <a href="/projects/create" class="inline-flex items-center gap-1 text-sm text-blue-600 dark:text-blue-400 hover:underline font-medium">
+      <a href="/projects/create?client_id=<?= $client['id'] ?>" class="inline-flex items-center gap-1 text-sm text-blue-600 dark:text-blue-400 hover:underline font-medium">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
         Tambah Proyek
       </a>
