@@ -40,6 +40,9 @@ class TaskModel extends Model
             if ($filters['status'] === 'done')    $builder->where('tasks.is_done', 1);
             if ($filters['status'] === 'pending') $builder->where('tasks.is_done', 0);
         }
+        if (!empty($filters['client_id'])) {
+            $builder->where('clients.id', (int)$filters['client_id']);
+        }
         if (!empty($filters['project_id'])) {
             $builder->where('tasks.project_id', (int)$filters['project_id']);
         }

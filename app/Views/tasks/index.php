@@ -30,6 +30,20 @@
         </select>
       </div>
 
+      <!-- Client -->
+      <div class="min-w-[180px]">
+        <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Klien</label>
+        <select name="client_id"
+          class="w-full border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+          <option value="">Semua Klien</option>
+          <?php foreach ($clients as $c): ?>
+            <option value="<?= $c['id'] ?>" <?= (string)$filters['client_id'] === (string)$c['id'] ? 'selected' : '' ?>>
+              <?= esc($c['name']) ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+
       <!-- Project -->
       <div class="min-w-[200px]">
         <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Proyek</label>
@@ -50,7 +64,7 @@
           class="bg-blue-600 hover:bg-blue-700 text-white text-sm px-4 py-2 rounded-xl transition shadow-lg shadow-blue-600/20 font-medium">
           Filter
         </button>
-        <?php if ($filters['status'] || $filters['project_id'] || $filters['search']): ?>
+        <?php if ($filters['status'] || $filters['client_id'] || $filters['project_id'] || $filters['search']): ?>
           <a href="/tasks"
             class="border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-500 text-sm px-4 py-2 rounded-xl transition font-medium">
             Reset

@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\TaskModel;
 use App\Models\ProjectModel;
+use App\Models\ClientModel;
 use CodeIgniter\Controller;
 
 class TaskController extends Controller
@@ -19,16 +20,19 @@ class TaskController extends Controller
     {
         $filters = [
             'status'     => $this->request->getGet('status')     ?? '',
+            'client_id'  => $this->request->getGet('client_id')  ?? '',
             'project_id' => $this->request->getGet('project_id') ?? '',
             'search'     => $this->request->getGet('search')     ?? '',
         ];
 
         $tasks    = $this->model->getFiltered($filters);
-        $projects = (new ProjectModel())->findAll();
+        $clients  = (new ClientModel())->orderBy('name', 'ASC')->findAll();
+        $projects = (new ProjectModel())->orderBy('name', 'ASC')->findAll();
 
         return view('tasks/index', [
             'title'    => 'Semua Task',
             'tasks'    => $tasks,
+            'clients'  => $clients,
             'projects' => $projects,
             'filters'  => $filters,
         ]);
